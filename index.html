@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpiralSense — Dashboard</title>
+<style>
+:root{--bg:#0b0b0f;--panel:#121218;--panel2:#171720;--line:#292936;--text:#f7f7fb;--muted:#a5a5b4;--indigo:#6d5dfc;--purple:#9b7cff;--green:#35d39a;--orange:#ff9b52;--red:#ff6b7a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#24203f 0,#0b0b0f 38%);color:var(--text);font-family:Inter,system-ui,sans-serif}button,a{font:inherit}.container{width:min(1180px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:#0b0b0fcc;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff0b}.nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;font-size:20px;letter-spacing:-.04em}.brand span{color:var(--purple)}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}.navlinks a{color:inherit;text-decoration:none}.btn{border:1px solid var(--line);background:#17171f;color:#fff;padding:11px 16px;border-radius:12px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.primary{background:linear-gradient(135deg,var(--indigo),var(--purple));border:0}
+.hero{padding:90px 0 50px;text-align:center}.eyebrow{display:inline-block;padding:7px 11px;border:1px solid #302d51;border-radius:999px;color:#c7c0ff;background:#15132a;font-size:12px}.hero h1{font-size:clamp(48px,8vw,86px);line-height:.98;letter-spacing:-.065em;max-width:930px;margin:24px auto 18px}.hero p{color:var(--muted);font-size:18px;max-width:720px;margin:0 auto 26px}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+section{padding:70px 0}.section-title{max-width:720px;margin-bottom:30px}.section-title h2{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.05em;margin:0 0 12px}.section-title p{color:var(--muted);font-size:16px}.dashboard{display:grid;grid-template-columns:220px 1fr;min-height:500px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0f0f14}.side{padding:16px;background:#101016;border-right:1px solid var(--line)}.side button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--muted);padding:11px 12px;border-radius:9px;margin:2px 0;cursor:pointer}.side button.active{background:#1d1936;color:#fff}.dash{padding:22px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{border:1px solid var(--line);background:linear-gradient(180deg,#15151d,#111117);border-radius:16px;padding:18px}.label{font-size:12px;color:var(--muted)}.metric{font-size:30px;font-weight:850;letter-spacing:-.04em;margin-top:4px}.sub{font-size:11px;color:#7f7f8e;margin-top:5px}.wide{margin-top:12px}.chart{height:230px;display:flex;align-items:end;gap:7px;padding:20px 8px}.bar{flex:1;min-width:6px;border-radius:7px 7px 2px 2px;background:linear-gradient(#9b7cff,#5d4ae5)}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:12px 8px;border-bottom:1px solid #25252f}.table th{color:#858594;font-weight:600}.pill{display:inline-block;padding:5px 8px;border-radius:999px;font-size:11px}.normal{background:#17251f;color:#67e3b4}.possible{background:#29231a;color:#ffbd83}.detected{background:#2b1c24;color:#ff9dac}.privacy{display:grid;grid-template-columns:1fr 1fr;gap:12px}.toggle{display:flex;justify-content:space-between;align-items:center}.switch{width:42px;height:24px;background:#6d5dfc;border-radius:20px;padding:3px}.switch:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;margin-left:18px}.download{display:flex;align-items:center;justify-content:space-between;gap:15px}.footer{border-top:1px solid var(--line);padding:45px 0;color:var(--muted);font-size:12px}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.navlinks{display:none}.dashboard{grid-template-columns:1fr}.side{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line)}.side button{white-space:nowrap;width:auto}.privacy{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="container nav"><a class="brand" href="#">Spiral<span>Sense</span></a><nav class="navlinks"><a href="#dashboard" data-dashboard-tab="overview">Dashboard</a><a href="#dashboard" data-dashboard-tab="analytics">Analytics</a><a href="#dashboard" data-dashboard-tab="activity">Activity</a><a href="#dashboard" data-dashboard-tab="extensionStatus">Extension Status</a></nav><button class="btn primary extension-download" type="button">Add extension</button></div></header>
+<main>
+<section class="hero"><div class="container"><div class="eyebrow">Privacy-first behavioral awareness</div><h1>Make the Invisible Pattern Visible.</h1><p>SpiralSense measures scroll velocity, dwell time and behavioral patterns locally — then gives you a gentle signal when a spiral may be forming.</p><div class="actions"><a class="btn primary" href="#dashboard">Open dashboard</a><a class="btn" href="#dashboard" data-dashboard-tab="analytics">View analytics</a></div></div></section>
+<section id="dashboard"><div class="container"><div class="section-title"><h2>Your behavioral dashboard.</h2><p>This dashboard uses live extension data when the extension is installed, and remains useful with locally stored demo data otherwise.</p></div>
+<div class="dashboard"><aside class="side"><button class="active" data-tab="overview">Overview</button><button data-tab="analytics">Analytics</button><button data-tab="activity">Today's Activity</button><button data-tab="reports">Weekly Report</button><button data-tab="focus">Focus Sessions</button><button data-tab="extensionStatus">Extension Status</button></aside>
+<div class="dash">
+<div id="overview"><div class="cards">
+<div class="card"><div class="label">Today's spirals</div><div class="metric" id="mSpirals">0</div><div class="sub">detected transitions</div></div>
+<div class="card"><div class="label">Current score</div><div class="metric" id="mScore">0</div><div class="sub" id="mState">Normal</div></div>
+<div class="card"><div class="label">Scroll velocity</div><div class="metric" id="mVelocity">0</div><div class="sub">pixels / second</div></div>
+<div class="card"><div class="label">Average dwell</div><div class="metric" id="mDwell">0s</div><div class="sub">between bursts</div></div>
+</div><div class="card wide"><div class="label">Recent signal</div><div class="chart" id="chart"></div></div></div>
+<div id="analytics" hidden><div class="cards"><div class="card"><div class="label">Peak velocity</div><div class="metric" id="peak">0</div></div><div class="card"><div class="label">Avg. velocity</div><div class="metric" id="avg">0</div></div><div class="card"><div class="label">Spiral events</div><div class="metric" id="events">0</div></div><div class="card"><div class="label">Signals stored</div><div class="metric" id="stored">0</div></div></div><div class="card wide"><h3>Explainable signals</h3><p class="label">Velocity is the average scroll speed captured by the extension. Dwell is the measured pause between scrolling bursts. No page text is needed.</p></div></div>
+<div id="activity" hidden><div class="card"><h3>Today's Activity</h3><table class="table"><thead><tr><th>Time</th><th>Site</th><th>State</th><th>Score</th><th>Velocity</th></tr></thead><tbody id="activityRows"></tbody></table></div></div>
+<div id="reports" hidden><div class="card"><h3>Weekly Report</h3><p class="label">Your report is calculated from the locally stored extension events.</p><div class="cards" style="margin-top:15px"><div class="card"><div class="label">7-day spiral events</div><div class="metric" id="weekSpirals">0</div></div><div class="card"><div class="label">Highest score</div><div class="metric" id="weekPeak">0</div></div></div></div></div>
+<div id="focus" hidden><div class="card"><h3>Focus Sessions</h3><p class="label">Focus sessions are intentionally lightweight. The extension records session boundaries without reading your content.</p><div class="metric" id="sessions">0</div><div class="label">sessions today</div></div></div>
+<div id="extensionStatus" hidden>
+<div class="cards">
+  <div class="card"><div class="label">Extension connection</div><div class="metric" id="extConnection">Checking…</div><div class="sub" id="extConnectionHelp">Looking for the SpiralSense extension.</div></div>
+  <div class="card"><div class="label">Package</div><div class="metric">Ready</div><div class="sub">Manifest V3 · Chrome</div></div>
+  <div class="card"><div class="label">Analytics sync</div><div class="metric" id="extSync">Waiting</div><div class="sub">Updates every 2 seconds when connected.</div></div>
+  <div class="card"><div class="label">Stored signals</div><div class="metric" id="extStored">0</div><div class="sub">Local extension history</div></div>
+</div>
+<div class="card wide">
+  <h3>Install SpiralSense</h3>
+  <p class="label">Click download, extract the ZIP, open <b>chrome://extensions</b>, turn on Developer mode, choose <b>Load unpacked</b>, and select the extracted folder containing manifest.json.</p>
+  <div class="actions" style="justify-content:flex-start;margin-top:16px">
+    <button class="btn primary extension-download" type="button">Download extension</button>
+    <button class="btn" id="refreshExtension" type="button">Refresh connection</button>
+  </div>
+</div>
+</div>
+</div></div></div></section>
+<section><div class="container"><div class="card download"><div><h3 style="margin:0 0 5px">Install the real extension</h3><div class="label">Download the packaged Manifest V3 extension and load it in Chrome.</div></div><button class="btn primary extension-download" type="button">Download extension</button></div></div></section>
+</main><footer class="footer"><div class="container">SpiralSense · local-first behavioral awareness</div></footer>
+<script>
+const storeKey='spiralsense-dashboard-events';
+const demo=[{ts:Date.now()-600000,state:'Normal',score:22,velocity:420,dwell:4.8,site:'example.com'},{ts:Date.now()-500000,state:'Focused',score:48,velocity:710,dwell:3.2,site:'youtube.com'},{ts:Date.now()-400000,state:'Possible spiral',score:67,velocity:1080,dwell:2.1,site:'reddit.com'},{ts:Date.now()-300000,state:'Possible spiral',score:72,velocity:1240,dwell:1.8,site:'youtube.com'},{ts:Date.now()-200000,state:'Spiral detected',score:86,velocity:1640,dwell:1.1,site:'youtube.com'}];
+let events=JSON.parse(localStorage.getItem(storeKey)||'null')||demo;
+function save(){localStorage.setItem(storeKey,JSON.stringify(events.slice(-500)))}
+function render(){
+ const c=events.length?events[events.length-1]:{};
+ const spirals=events.filter(x=>x.state==='Spiral detected').length;
+ document.getElementById('mSpirals').textContent=spirals;
+ document.getElementById('mScore').textContent=Math.round(c.score||0);
+ document.getElementById('mVelocity').textContent=Math.round(c.velocity||0).toLocaleString();
+ document.getElementById('mDwell').textContent=(c.dwell||0).toFixed(1)+'s';
+ document.getElementById('mState').textContent=c.state||'Normal';
+ const vals=events.slice(-28).map(x=>Math.min(100,Math.max(8,(x.velocity||0)/18)));
+ document.getElementById('chart').innerHTML=vals.map(v=>`<div class="bar" style="height:${v}%"></div>`).join('');
+ const velocities=events.map(x=>x.velocity||0);
+ document.getElementById('peak').textContent=Math.round(Math.max(0,...velocities)).toLocaleString();
+ document.getElementById('avg').textContent=Math.round(velocities.reduce((a,b)=>a+b,0)/Math.max(1,velocities.length)).toLocaleString();
+ document.getElementById('events').textContent=spirals;
+ document.getElementById('stored').textContent=events.length;
+ document.getElementById('sessions').textContent=new Set(events.map(x=>new Date(x.ts).toDateString())).size;
+ document.getElementById('weekSpirals').textContent=events.filter(x=>x.state==='Spiral detected' && Date.now()-x.ts<7*864e5).length;
+ document.getElementById('weekPeak').textContent=Math.round(Math.max(0,...events.filter(x=>Date.now()-x.ts<7*864e5).map(x=>x.score||0)));
+ document.getElementById('activityRows').innerHTML=events.slice(-30).reverse().map(x=>`<tr><td>${new Date(x.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</td><td>${escapeHtml(x.site||'Unknown')}</td><td><span class="pill ${x.state==='Spiral detected'?'detected':x.state==='Possible spiral'?'possible':'normal'}">${escapeHtml(x.state)}</span></td><td>${Math.round(x.score||0)}</td><td>${Math.round(x.velocity||0).toLocaleString()}</td></tr>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function openDashboardTab(tabName){
+  const valid = ["overview","analytics","activity","reports","focus","extensionStatus"];
+  if(!valid.includes(tabName)) tabName = "overview";
+  document.querySelectorAll(".side button").forEach(btn=>btn.classList.toggle("active", btn.dataset.tab===tabName));
+  valid.forEach(id=>{ const el=document.getElementById(id); if(el) el.hidden=(id!==tabName); });
+}
+document.querySelectorAll(".side button").forEach(btn=>btn.addEventListener("click",()=>openDashboardTab(btn.dataset.tab)));
+render();
+
+const SPIRALSENSE_EXTENSION_B64 = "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";
+
+function downloadSpiralSenseExtension(){
+  try {
+    const binary = atob(SPIRALSENSE_EXTENSION_B64);
+    const bytes = new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+    const blob = new Blob([bytes], {type:"application/zip"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "SpiralSense-Extension.zip";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  } catch(err) {
+    console.error(err);
+    alert("The extension download could not be created. Please refresh the page and try again.");
+  }
+}
+document.querySelectorAll(".extension-download").forEach(btn=>btn.addEventListener("click", downloadSpiralSenseExtension));
+
+document.querySelectorAll("[data-dashboard-tab]").forEach(link=>{
+  link.addEventListener("click",e=>{
+    e.preventDefault();
+    openDashboardTab(link.dataset.dashboardTab);
+    const dashboard = document.getElementById("dashboard");
+    if(dashboard) dashboard.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+
+let extensionLastSync = 0;
+function updateExtensionStatus(){
+  const connected = Date.now()-extensionLastSync < 5500;
+  const c = document.getElementById("extConnection");
+  const h = document.getElementById("extConnectionHelp");
+  const s = document.getElementById("extSync");
+  if(c) c.textContent = connected ? "Connected" : "Not detected";
+  if(h) h.textContent = connected ? "SpiralSense is sending live local analytics." : "Install/enable the extension, then click Refresh connection.";
+  if(s) s.textContent = connected ? "Live" : "Waiting";
+}
+window.addEventListener("spiralsense:sync",e=>{
+  extensionLastSync = Date.now();
+  const d=e.detail||{};
+  if(Array.isArray(d.history)){
+    if(d.history.length){
+      events=d.history;
+      save();
+      render();
+    }
+    const n=document.getElementById("extStored");
+    if(n) n.textContent=d.history.length;
+  }
+  updateExtensionStatus();
+});
+window.addEventListener("spiralsense:analytics",e=>{
+  extensionLastSync = Date.now();
+  if(e.detail){
+    events.push({ts:Date.now(),...e.detail});
+    events=events.slice(-500);
+    save();
+    render();
+    const n=document.getElementById("extStored");
+    if(n) n.textContent=events.length;
+  }
+  updateExtensionStatus();
+});
+const refreshBtn=document.getElementById("refreshExtension");
+if(refreshBtn) refreshBtn.addEventListener("click",()=>{
+  window.dispatchEvent(new CustomEvent("spiralsense:request-sync"));
+  setTimeout(updateExtensionStatus,650);
+});
+setInterval(updateExtensionStatus,2000);
+updateExtensionStatus();
+
+
+
+
+</script></body></html>
